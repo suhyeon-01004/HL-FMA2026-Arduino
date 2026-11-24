@@ -1,0 +1,86 @@
+PASS zero-margin steering calibration accepted actual=1 expected=1
+PASS steer left endpoint actual=1020 expected=1020
+PASS steer center actual=600 expected=600
+PASS steer right endpoint actual=180 expected=180
+PASS steer left midpoint actual=810 expected=810
+PASS steer right midpoint actual=390 expected=390
+PASS drive acceleration step front actual=10 expected=10
+PASS drive acceleration step rear actual=10 expected=10
+PASS drive faster deceleration front actual=60 expected=60
+PASS drive faster deceleration rear actual=60 expected=60
+PASS drive neutral immediately stops front actual=0 expected=0
+PASS drive neutral immediately stops rear actual=0 expected=0
+PASS PI reset integral actual=0 expected=0
+PASS PI reset target actual=0 expected=0
+PASS PI target ramp actual=0.1 expected=0.1
+PASS PI proportional output actual=2 expected=2
+PASS PI maximum clamp actual=80 expected=80
+PASS PI nonnegative output actual=0 expected=0
+PASS PI integral accumulation actual=10 expected=10
+PASS PI integral output actual=10 expected=10
+PASS PI anti windup actual=30 expected=30
+PASS PI saturated output actual=80 expected=80
+PASS PI zero target output actual=0 expected=0
+PASS PI zero target reset actual=0 expected=0
+PASS watchdog below PWM threshold actual=0 expected=0
+PASS watchdog below threshold reset actual=0 expected=0
+PASS watchdog timer starts actual=1 expected=1
+PASS watchdog before timeout actual=0 expected=0
+PASS watchdog at timeout actual=1 expected=1
+PASS watchdog encoder recovery actual=0 expected=0
+PASS watchdog recovery no fault actual=0 expected=0
+PASS watchdog overspeed actual=1 expected=1
+PASS watchdog explicit reset actual=0 expected=0
+PASS ROS target KPH survives selection actual=1.5 expected=1.5
+PASS encoder 10 count RPM actual=20 expected=20
+PASS encoder calibrated KPH actual=1.01788 expected=1.01788
+PASS normalized left endpoint actual=1000 expected=1000
+PASS normalized center actual=0 expected=0
+PASS normalized right endpoint actual=-1000 expected=-1000
+PASS steering reaches full PWM at 25 percent left error actual=-220 expected=-220
+PASS steering reaches full PWM at 25 percent right error actual=220 expected=220
+PASS steering proportional below early saturation actual=-192 expected=-192
+PASS steering deadband actual=0 expected=0
+PASS steering blocks farther left actual=0 expected=0
+PASS steering limits recovery actual=60 expected=60
+PASS steering approach slowdown actual=-70 expected=-70
+PASS steering approach preserves breakaway PWM actual=60 expected=60
+PASS steering endpoint still blocks outward PWM actual=0 expected=0
+PASS steering reset does not suppress unsettled error actual=-63 expected=-63
+PASS steering full response outside settle region actual=-140 expected=-140
+PASS steering enters settle band actual=0 expected=0
+PASS steering settle state active actual=1 expected=1
+PASS steering remains settled below restart threshold actual=0 expected=0
+PASS steering restarts at threshold actual=-64 expected=-64
+PASS steering reversal inserts neutral update actual=0 expected=0
+PASS steering reversal proceeds next update actual=64 expected=64
+PASS steering begins large movement actual=-140 expected=-140
+PASS small target crossing does not reverse actual=0 expected=0
+PASS small target crossing remains settled actual=0 expected=0
+PASS confirmed restart test begins settled actual=0 expected=0
+PASS restart excursion sample one held actual=0 expected=0
+PASS restart excursion sample two held actual=0 expected=0
+PASS restart excursion sample three accepted actual=-100 expected=-100
+PASS steering rejects invalid settle threshold actual=0 expected=0
+PASS steering rejects overlapping thresholds actual=0 expected=0
+PASS left endpoint target selected actual=1 expected=1
+PASS left endpoint target band selected actual=1 expected=1
+PASS left target outside endpoint band actual=0 expected=0
+PASS right endpoint target selected actual=1 expected=1
+PASS right endpoint target band selected actual=1 expected=1
+PASS right target outside endpoint band actual=0 expected=0
+PASS endpoint enters hold actual=0 expected=0
+PASS endpoint ignores captured inward bounce actual=0 expected=0
+PASS endpoint ignores captured outward bounce actual=0 expected=0
+PASS endpoint reacquires after real retreat actual=-60 expected=-60
+PASS disabled stall latch starts without fault actual=0 expected=0
+PASS disabled stall latch remains off without ADC movement actual=0 expected=0
+PASS disabled runtime latch remains off actual=0 expected=0
+PASS no-feedback fault code actual=5 expected=5
+PASS no-feedback immediate stop actual=1 expected=1
+PASS overspeed fault code actual=6 expected=6
+PASS overspeed immediate stop actual=1 expected=1
+TOTAL pass=82 fail=0
+PASS AUX 1100/1900 ROS-RC round trip and invalid input gate
+PASS ADC immediate inhibition, healthy trace, recovery, persistent fault and rollover
+PASS RC capture, timeout, rollover, endpoint trace, neutral rearm, fault latch regressions

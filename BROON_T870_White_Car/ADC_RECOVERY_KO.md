@@ -23,7 +23,7 @@
 - 정상 ADC 순서에서 ARMED 유지, ADC 0/1023 첫 샘플의 출력 금지, 짧은 이상 후 정상 100ms+중립 500ms 복귀, 가속 유지 시 재출발 금지, 연속 이상 100ms에서 fault=2, 확정 fault 유지, 교대 정상/이상 신호 차단 유지, millis wraparound 확인.
 - 일반 Serial Uno AVR 빌드: flash 12,254 bytes / static RAM 482 bytes.
 - ROS Uno AVR 빌드: flash 21,708 bytes / static RAM 1,517 bytes; stack/heap용 531 bytes가 남으므로 실제 런타임 검증이 필요하다.
-- 업로드와 실차 시험은 수행하지 않았다. 회귀 테스트는 전기적/기계적 원인이 제거됐다는 증거가 아니다.
+- 사용자 확인: 이 저장소의 최종 코드는 HL FMA 대회용 HENES T870 차량에 실제 적용되었다. 저장소에는 당시 업로드 기록이나 ADC/PWM 실측 원자료가 별도로 포함되어 있지 않다. 회귀 테스트만으로 전기적·기계적 원인이 제거됐다고 판단하지 않는다.
 
 ## 적용
 `/home/stier/BROON_T870_White_Car/BROON_T870_White_Car.ino`를 열어 Uno에 업로드하고 `fw=WHITE-RC2-ADC2`를 확인한다. 현재 기본 빌드는 일반 Serial 모드(115200)다. ROS 사용 시 BuildOptions 설정을 ROS=1/HUMAN_SERIAL=0으로 바꾸고 ros_lib가 필요하다.
@@ -39,4 +39,4 @@
 
 일반 Serial에서 AUX를 rc_t 바로 뒤에 표시하고 aux_range, aux_sel(ROS/RC/HOLD/INVALID), ros_le, rc_ge를 추가했다. ROS 로그는 모드/state/오류원인 변화 시 또는 500ms마다 mode/aux/range/sel을 표시한다. 따라서 상태가 그대로라도 스위치 값을 확인할 수 있다.
 
-1100→ROS, 1490→유지, 1900→RC, 1100→ROS 왕복과 신호 무효 시 전환 금지 회귀 테스트를 통과했다. 기존 82개 및 ADC/RC 회귀 테스트도 통과했다. Uno 일반 Serial/ROS 컴파일 완료. 최신 ROS 빌드는 flash 21,950 bytes, static RAM 1,522 bytes(잔여 526)이며 실차 업로드는 하지 않았다. 일반 Serial 빌드는 flash 12,434 bytes, static RAM 482 bytes다.
+1100→ROS, 1490→유지, 1900→RC, 1100→ROS 왕복과 신호 무효 시 전환 금지 회귀 테스트를 통과했다. 기존 82개 및 ADC/RC 회귀 테스트도 통과했다. Uno 일반 Serial/ROS 컴파일 완료. 최신 ROS 빌드는 flash 21,950 bytes, static RAM 1,522 bytes(잔여 526)이며, 사용자는 이 저장소의 최종 코드가 대회용 HENES T870에 마지막으로 실제 적용된 버전이라고 확인했다. 당시 업로드 로그와 실차 측정 원자료는 저장소에 없다. 일반 Serial 빌드는 flash 12,434 bytes, static RAM 482 bytes다.
